@@ -34,3 +34,15 @@ test('each mode keeps its primary accent and composer contrast', () => {
   assert.deepEqual([dark.primary, dark['composer-surface'], dark['composer-outline']],
     ['#3AA99F', '#282726', '#403E3C']);
 });
+
+const light = JSON.parse(readFileSync(theme.codeTheme.light, 'utf8'));
+const dark = JSON.parse(readFileSync(theme.codeTheme.dark, 'utf8'));
+
+test('both code themes cover the same keys and ordered syntax rules', () => {
+  assert.equal(Object.keys(light.colors).length, 153);
+  assert.deepEqual(Object.keys(light.colors).sort(), Object.keys(dark.colors).sort());
+  assert.equal(light.tokenColors.length, 48);
+  const rules = entry => entry.tokenColors.map(({ name, scope, settings }) =>
+    [name, scope, settings.fontStyle]);
+  assert.deepEqual(rules(light), rules(dark));
+});
