@@ -54,3 +54,11 @@ test('light editor and terminal match the UI canvas and ink', () => {
     assert.equal(light.colors[area + '.foreground'], palettes.light.ink);
   }
 });
+
+test('dark editor and terminal match the UI canvas and ink', () => {
+  assert.equal(dark.type, 'dark');
+  for (const area of ['editor', 'terminal']) {
+    assert.equal(dark.colors[area + '.background'], palettes.dark.canvas);
+    assert.equal(dark.colors[area + '.foreground'], palettes.dark.ink);
+  }
+});

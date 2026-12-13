@@ -57,3 +57,4 @@ and JSON assets have no outgoing dependencies. The test imports only Node module
 | Pin composer and accent roles in both modes | 2 | 547 | 2 | 0 |
 | Check syntax rule parity across palettes | 3 | 547 | 2 | 0 |
 | Keep light theme settings under the line limit | 4 | 547 | 1 | 0 |
+| Keep dark theme settings under the line limit | 5 | 453 | 0 | 0 |
