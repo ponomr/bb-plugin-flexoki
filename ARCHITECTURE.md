@@ -58,3 +58,11 @@ and JSON assets have no outgoing dependencies. The test imports only Node module
 | Check syntax rule parity across palettes | 3 | 547 | 2 | 0 |
 | Keep light theme settings under the line limit | 4 | 547 | 1 | 0 |
 | Keep dark theme settings under the line limit | 5 | 453 | 0 | 0 |
+
+## Review against ced199c
+
+Both JSON files compare equal as ordered key-value pairs including all nested
+objects. Only whitespace changed. CSS, manifest and server are untouched.
+The npm pack dry run included all three theme files, the icon and the server.
+No release is needed. The baseline install reported one critical audit finding.
+The build warned about SDK 0.6.79 versus host 0.6.255. No dependency changed.

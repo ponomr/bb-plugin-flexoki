@@ -47,18 +47,12 @@ test('both code themes cover the same keys and ordered syntax rules', () => {
   assert.deepEqual(rules(light), rules(dark));
 });
 
-test('light editor and terminal match the UI canvas and ink', () => {
-  assert.equal(light.type, 'light');
-  for (const area of ['editor', 'terminal']) {
-    assert.equal(light.colors[area + '.background'], palettes.light.canvas);
-    assert.equal(light.colors[area + '.foreground'], palettes.light.ink);
-  }
-});
-
-test('dark editor and terminal match the UI canvas and ink', () => {
-  assert.equal(dark.type, 'dark');
-  for (const area of ['editor', 'terminal']) {
-    assert.equal(dark.colors[area + '.background'], palettes.dark.canvas);
-    assert.equal(dark.colors[area + '.foreground'], palettes.dark.ink);
-  }
-});
+for (const [mode, code] of Object.entries({ light, dark })) {
+  test(mode + ' editor and terminal match the UI canvas and ink', () => {
+    assert.equal(code.type, mode);
+    for (const area of ['editor', 'terminal']) {
+      assert.equal(code.colors[area + '.background'], palettes[mode].canvas);
+      assert.equal(code.colors[area + '.foreground'], palettes[mode].ink);
+    }
+  });
+}
