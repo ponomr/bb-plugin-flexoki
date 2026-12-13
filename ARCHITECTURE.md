@@ -54,3 +54,4 @@ and JSON assets have no outgoing dependencies. The test imports only Node module
 |---|---:|---:|---:|---:|
 | ced199c | 0 | 547 | 2 | 0 |
 | Check that all theme entry points ship | 1 | 547 | 2 | 0 |
+| Pin composer and accent roles in both modes | 2 | 547 | 2 | 0 |
